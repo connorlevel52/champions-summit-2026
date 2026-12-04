@@ -270,6 +270,13 @@
             .hero-video-toggle { right: 1rem; bottom: 1rem; }
         }
 
+        /* HERO TEXT ENTRANCE: one slow fade, applied from the first frame (no flash, no upward slide).
+           Overrides the staggered slide-up in main.js for this hero only. */
+        .hero--video .hero-copy { animation: csHeroFade 1.8s ease-out .15s both; }
+        .hero--video .hero-copy > *, .hero--video .hero-copy .hero-cta { opacity: 1 !important; transform: none !important; transition: none !important; }
+        @keyframes csHeroFade { from { opacity: 0; } to { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { .hero--video .hero-copy { animation: none; } }
+
         /* HERO TEXT GLOW: soft dark halo behind the copy so it lifts off any frame of the video */
         .hero--video .hero-copy { position: relative; isolation: isolate; transition: opacity 1s ease; }
         .hero--video .hero-copy::before { content: ''; position: absolute; z-index: -1; inset: -22% -28% -26% -22%; pointer-events: none;
