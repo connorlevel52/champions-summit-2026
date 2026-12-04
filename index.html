@@ -238,6 +238,23 @@
         /* POST-EVENT: HERO "THAT'S A WRAP" */
         .hero-content .hero-wrap { display:block; font-family:'Trebuchet MS','Lucida Grande',sans-serif; font-size:clamp(1.4rem,2.6vw,1.9rem); font-weight:700; text-transform:uppercase; letter-spacing:.1em; padding-left:.1em; color:#D8722C; margin:-.25rem auto 1.25rem; line-height:1.2; text-align:center; }
 
+        /* POST-EVENT: HERO BACKGROUND VIDEO */
+        .hero--home.hero--video { min-height: calc(100vh - 70px); min-height: calc(100svh - 70px); background: #022F4A url('hero-poster.jpg') center / cover no-repeat; }
+        .hero--video::after { display: none; }
+        .hero-video-wrap { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+        .hero-video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+        .hero-overlay--video { mix-blend-mode: normal; background: linear-gradient(180deg, rgba(2,47,74,0.62) 0%, rgba(2,47,74,0.55) 45%, rgba(2,47,74,0.80) 100%); }
+        .hero--video .hero-content h1, .hero--video .hero-content p, .hero--video .hero-accent { text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
+        .hero-video-toggle { position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 3; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45); background: rgba(2,47,74,0.45); color: #FFF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; opacity: .75; transition: opacity .2s, background .2s; }
+        .hero-video-toggle:hover, .hero-video-toggle:focus-visible { opacity: 1; background: rgba(216,114,44,0.9); border-color: #D8722C; }
+        .hero-video-toggle .icon-play { display: none; }
+        .hero--video.is-paused .hero-video-toggle .icon-play { display: block; }
+        .hero--video.is-paused .hero-video-toggle .icon-pause { display: none; }
+        @media (max-width: 768px) {
+            .hero--home.hero--video { min-height: 78vh; min-height: 78svh; }
+            .hero-video-toggle { right: .85rem; bottom: .85rem; }
+        }
+
         /* POST-EVENT: 2027 WAITLIST FORM */
         .cs-interest { background:#F4F6F8; padding:5rem 0; }
         .cs-interest-intro { max-width:720px; margin:0 auto 2.5rem; text-align:center; }
@@ -288,9 +305,13 @@
         <!-- ========================================================================
              1. HERO
         ========================================================================= -->
-        <section class="hero hero--home">
-            <div style="position:absolute;inset:0;background-image:url('hero-bg.jpg');background-size:cover;background-position:center 40%;z-index:0;"></div>
-            <div class="hero-overlay" style="background:rgba(2,47,74,0.99);"></div>
+        <section class="hero hero--home hero--video">
+            <div class="hero-video-wrap" aria-hidden="true">
+                <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" disablepictureinpicture>
+                    <source src="hero-video.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="hero-overlay hero-overlay--video"></div>
             <div class="hero-content">
                 <span class="hero-accent">Champions Summit 2026</span>
                 <p class="hero-wrap">That's a Wrap.</p>
@@ -301,32 +322,37 @@
                     <a href="#waitlist" class="btn btn-primary btn-large">Join the 2027 Waitlist</a>
                 </div>
             </div>
-        </section>
-
-        <!-- ========================================================================
-             1b. STAT BAND
-        ========================================================================= -->
-        <section style="background:#022F4A; border-top:1px solid rgba(255,255,255,0.08); padding:2rem 0;">
-            <div class="container fade-in">
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap:1rem; text-align:center; max-width:1100px; margin:0 auto;">
-                    <div>
-                        <div style="font-family:'Trebuchet MS',sans-serif; font-size:2.2rem; font-weight:700; color:#FFF; line-height:1;">150</div>
-                        <div style="font-size:.7rem; text-transform:uppercase; letter-spacing:.18em; color:rgba(255,255,255,0.65); margin-top:.4rem;">Curated Seats</div>
-                    </div>
-                    <div>
-                        <div style="font-family:'Trebuchet MS',sans-serif; font-size:2.2rem; font-weight:700; color:#FFF; line-height:1;">9.5 / 10</div>
-                        <div style="font-size:.7rem; text-transform:uppercase; letter-spacing:.18em; color:rgba(255,255,255,0.65); margin-top:.4rem;">Avg. Rating — 2025 Attendees</div>
-                    </div>
-                    <div>
-                        <div style="font-family:'Trebuchet MS',sans-serif; font-size:2.2rem; font-weight:700; color:#FFF; line-height:1;">30+</div>
-                        <div style="font-size:.7rem; text-transform:uppercase; letter-spacing:.18em; color:rgba(255,255,255,0.65); margin-top:.4rem;">Organizations</div>
-                    </div>
-                    <div>
-                        <div style="font-family:'Trebuchet MS',sans-serif; font-size:2.2rem; font-weight:700; color:#FFF; line-height:1;">4</div>
-                        <div style="font-size:.7rem; text-transform:uppercase; letter-spacing:.18em; color:rgba(255,255,255,0.65); margin-top:.4rem;">CEO Firesides</div>
-                    </div>
-                </div>
-            </div>
+            <button type="button" class="hero-video-toggle" aria-label="Pause background video" aria-pressed="false">
+                <svg class="icon-pause" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg>
+                <svg class="icon-play" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 5 L19 12 L7 19 Z" fill="currentColor"/></svg>
+            </button>
+            <script>
+            (function () {
+                var hero = document.currentScript.parentNode;
+                var video = hero.querySelector('.hero-video');
+                var btn = hero.querySelector('.hero-video-toggle');
+                if (!video || !btn) return;
+                var conn = navigator.connection || {};
+                var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                function setState(paused) {
+                    hero.classList.toggle('is-paused', paused);
+                    btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+                    btn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+                }
+                // Respect reduced-motion and data-saver: show the still image instead of streaming video
+                if (reduce || conn.saveData) {
+                    video.removeAttribute('autoplay');
+                    video.preload = 'none';
+                    video.pause();
+                    setState(true);
+                }
+                btn.addEventListener('click', function () {
+                    if (video.paused) { var pr = video.play(); if (pr && pr.catch) pr.catch(function(){}); setState(false); }
+                    else { video.pause(); setState(true); }
+                });
+                video.addEventListener('playing', function () { hero.classList.add('is-playing'); setState(false); });
+            })();
+            </script>
         </section>
 
         <!-- ========================================================================
