@@ -497,7 +497,7 @@
                                 <span class="reel-meta"><span class="reel-title">CEO Firesides</span><span class="reel-time">0:52</span></span>
                             </button>
                         </div>
-                        <div class="room-triptych-main"><div style="padding:56.25% 0 0 0;position:relative;border-radius:8px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.15);background:#022F4A url('hero-poster.jpg') center / cover;"><iframe src="https://player.vimeo.com/video/1252746125?autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Champions Summit Highlight Video (Website)"></iframe></div></div>
+                        <div class="room-triptych-main"><div style="padding:56.25% 0 0 0;position:relative;border-radius:8px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.15);background:#022F4A url('hero-poster.jpg') center / cover;"><iframe src="https://player.vimeo.com/video/1252746125?autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Champions Summit Highlight Video (Website)"></iframe></div></div>
                         <div class="reel-card">
                             <img class="reel-video" src="reel-mentor-cafe-poster.jpg" alt="" loading="lazy">
                             <button type="button" class="reel-play" data-src="reel-mentor-cafe.mp4" data-poster="reel-mentor-cafe-poster.jpg" data-title="Inside the Mentor Café" aria-haspopup="dialog" aria-label="Play the Mentor Café highlight reel with sound">
@@ -1433,7 +1433,7 @@ dropdownLinks.forEach(function (link) {
         var video = modal.querySelector('video');
         var closeBtn = modal.querySelector('.reel-modal-close');
         var hero = document.querySelector('.hero-video');
-        var lastTrigger = null, heroWasPlaying = false;
+        var lastTrigger = null, heroWasPlaying = false, vimeo = null, vimeoWasPlaying = false;
         function open(btn) {
             lastTrigger = btn;
             video.poster = btn.dataset.poster;
@@ -1442,6 +1442,10 @@ dropdownLinks.forEach(function (link) {
             modal.classList.add('is-open');
             document.body.style.overflow = 'hidden';
             if (hero && !hero.paused) { heroWasPlaying = true; hero.pause(); }
+            try {
+                var vf = document.querySelector('#see-the-room iframe');
+                if (vf && window.Vimeo) { vimeo = vimeo || new Vimeo.Player(vf); vimeo.getPaused().then(function (p) { vimeoWasPlaying = !p; if (!p) vimeo.pause(); }); }
+            } catch (e) {}
             var pr = video.play(); if (pr && pr.catch) pr.catch(function(){});
             closeBtn.focus();
         }
@@ -1450,6 +1454,7 @@ dropdownLinks.forEach(function (link) {
             modal.classList.remove('is-open');
             document.body.style.overflow = '';
             if (hero && heroWasPlaying) { hero.play(); heroWasPlaying = false; }
+            if (vimeo && vimeoWasPlaying) { vimeo.play().catch(function(){}); vimeoWasPlaying = false; }
             if (lastTrigger) lastTrigger.focus();
         }
         document.querySelectorAll('.reel-trigger, .reel-play[data-src]').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
