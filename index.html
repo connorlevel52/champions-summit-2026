@@ -21,23 +21,6 @@
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css">
-    <script>
-    /* Hero intro: on the first visit of a session, show the video alone briefly before the text.
-       Skipped for deep links (#waitlist etc.), reduced motion, data saver, and repeat visits. */
-    (function () {
-        try {
-            var d = document.documentElement;
-            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var saveData = navigator.connection && navigator.connection.saveData;
-            var seen = sessionStorage.getItem('csHeroIntroSeen');
-            if (location.hash || reduce || saveData || seen) return;
-            sessionStorage.setItem('csHeroIntroSeen', '1');
-            d.classList.add('hero-intro');
-            // Failsafe: never keep the text hidden longer than 5 seconds
-            setTimeout(function () { d.classList.remove('hero-intro'); }, 5000);
-        } catch (e) {}
-    })();
-    </script>
     <style>
         html { width: 100%; }
         body { width: 100%; max-width: 100%; }
@@ -254,10 +237,11 @@
         }
 
         /* HERO BACKGROUND VIDEO (cinematic, left-anchored) */
-        .hero--home.hero--video { min-height: calc(100vh - 70px); min-height: calc(100svh - 70px); align-items: flex-end; justify-content: flex-start; text-align: left; background: #022F4A url('hero-poster.jpg') center / cover no-repeat; }
+        .hero--home.hero--video { min-height: calc(100vh - 70px); min-height: calc(100svh - 70px); align-items: flex-end; justify-content: flex-start; text-align: left; background: #022F4A; }
         .hero--video::after { display: none; }
         .hero-video-wrap { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-        .hero-video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+        .hero-video { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; opacity: 0; transition: opacity 1s ease; }
+        .hero--video.video-ready .hero-video { opacity: 1; }
         .hero-overlay--video { mix-blend-mode: normal; background:
             linear-gradient(0deg, rgba(2,47,74,0.85) 0%, rgba(2,47,74,0.35) 32%, rgba(2,47,74,0) 60%),
             linear-gradient(90deg, rgba(2,47,74,0.80) 0%, rgba(2,47,74,0.50) 38%, rgba(2,47,74,0.08) 70%, rgba(2,47,74,0) 100%); }
@@ -289,7 +273,8 @@
         /* HERO TEXT GLOW: soft dark halo behind the copy so it lifts off any frame of the video */
         .hero--video .hero-copy { position: relative; isolation: isolate; transition: opacity 1s ease; }
         .hero--video .hero-copy::before { content: ''; position: absolute; z-index: -1; inset: -22% -28% -26% -22%; pointer-events: none;
-            background: radial-gradient(ellipse 60% 58% at 42% 52%, rgba(1,24,42,0.66) 0%, rgba(1,24,42,0.42) 42%, rgba(1,24,42,0.14) 66%, rgba(1,24,42,0) 80%); filter: blur(12px); }
+            background: radial-gradient(ellipse 60% 58% at 42% 52%, rgba(1,24,42,0.66) 0%, rgba(1,24,42,0.42) 42%, rgba(1,24,42,0.14) 66%, rgba(1,24,42,0) 80%); filter: blur(12px); opacity: 0; transition: opacity 1s ease; }
+        .hero--video.video-ready .hero-copy::before { opacity: 1; }
         .hero--video .hero-content h1 { text-shadow: 0 2px 4px rgba(0,0,0,0.35), 0 6px 34px rgba(0,0,0,0.5); }
         .hero--video .hero-content p { color: rgba(255,255,255,0.96); text-shadow: 0 1px 3px rgba(0,0,0,0.55), 0 3px 20px rgba(0,0,0,0.5); }
         .hero--video .hero-rule { box-shadow: 0 0 16px rgba(216,114,44,0.75), 0 0 4px rgba(216,114,44,0.9); }
@@ -300,11 +285,6 @@
         @media (max-width: 768px) {
             .hero--video .hero-copy::before { inset: -18% -12% -14% -12%; background: radial-gradient(ellipse 75% 60% at 45% 55%, rgba(1,24,42,0.55) 0%, rgba(1,24,42,0.3) 50%, rgba(1,24,42,0) 80%); }
         }
-
-        /* HERO INTRO: video alone, then tint + text fade in */
-        .hero-intro .hero--video .hero-copy { opacity: 0; }
-        .hero-intro .hero--video .hero-overlay--video { opacity: 0; }
-        .hero--video .hero-overlay--video { transition: opacity 1.4s ease; }
 
         /* SEE THE ROOM: main reel flanked by vertical reels */
         .room-triptych { display: grid; grid-template-columns: minmax(0,0.3164fr) minmax(0,1fr) minmax(0,0.3164fr); gap: 1rem; align-items: center; }
@@ -399,7 +379,7 @@
         ========================================================================= -->
         <section class="hero hero--home hero--video">
             <div class="hero-video-wrap" aria-hidden="true">
-                <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" disablepictureinpicture>
+                <video class="hero-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture>
                     <source src="hero-video.mp4" type="video/mp4">
                 </video>
             </div>
@@ -433,47 +413,24 @@
                     btn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
                 }
                 // Respect reduced-motion and data-saver: show the still image instead of streaming video
+                // Plain navy until the video is actually playing, then fade it in.
+                // If it can't play (reduced motion, data saver, autoplay blocked), fade in the still image instead.
+                function showStill() { if (!video.poster) video.poster = 'hero-poster.jpg'; hero.classList.add('video-ready'); }
+                video.addEventListener('playing', function () { hero.classList.add('video-ready'); }, { once: true });
                 if (reduce || conn.saveData) {
                     video.removeAttribute('autoplay');
                     video.preload = 'none';
                     video.pause();
                     setState(true);
+                    showStill();
+                } else {
+                    setTimeout(function () { if (!hero.classList.contains('video-ready')) { showStill(); setState(true); } }, 4000);
                 }
                 btn.addEventListener('click', function () {
                     if (video.paused) { var pr = video.play(); if (pr && pr.catch) pr.catch(function(){}); setState(false); }
                     else { video.pause(); setState(true); }
                 });
                 video.addEventListener('playing', function () { hero.classList.add('is-playing'); setState(false); });
-
-                // --- Intro reveal ---
-                var HOLD_MS = 2000;      // how long the video plays alone once it starts
-                var START_WAIT_MS = 1200; // if the video hasn't started by then, show the text over the still image
-                var root = document.documentElement;
-                if (root.classList.contains('hero-intro')) {
-                    var revealed = false, holdTimer = null;
-                    var parts = hero.querySelectorAll('.hero-rule, .hero-copy h1, .hero-copy p, .hero-copy .hero-cta');
-                    function reveal(immediate) {
-                        if (revealed) return; revealed = true;
-                        clearTimeout(holdTimer); clearTimeout(startTimer);
-                        ['scroll','wheel','touchstart','keydown','mousedown'].forEach(function (ev) { window.removeEventListener(ev, early, true); });
-                        if (immediate) { root.classList.remove('hero-intro'); return; }
-                        parts.forEach(function (el) { el.style.transition = 'none'; el.style.opacity = '0'; el.style.transform = 'translateY(24px)'; });
-                        root.classList.remove('hero-intro');
-                        requestAnimationFrame(function () { requestAnimationFrame(function () {
-                            parts.forEach(function (el, i) {
-                                el.style.transition = 'opacity .9s cubic-bezier(0.22,1,0.36,1) ' + (0.35 + i * 0.15) + 's, transform .9s cubic-bezier(0.22,1,0.36,1) ' + (0.35 + i * 0.15) + 's';
-                                el.style.opacity = '1'; el.style.transform = 'none';
-                            });
-                        }); });
-                    }
-                    function early() { reveal(true); }
-                    ['scroll','wheel','touchstart','keydown','mousedown'].forEach(function (ev) { window.addEventListener(ev, early, { capture: true, passive: true }); });
-                    var startTimer = setTimeout(function () { if (video.paused || video.readyState < 3) reveal(false); }, START_WAIT_MS);
-                    function startHold() { clearTimeout(startTimer); if (!holdTimer && !revealed) holdTimer = setTimeout(function () { reveal(false); }, HOLD_MS); }
-                    if (!video.paused && video.currentTime > 0) startHold();
-                    video.addEventListener('playing', startHold);
-                    btn.addEventListener('click', function () { reveal(true); });
-                }
             })();
             </script>
         </section>
