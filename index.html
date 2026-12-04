@@ -304,7 +304,6 @@
         .reel-meta { display: flex; flex-direction: column; gap: .15rem; }
         .reel-title { font-family: 'Trebuchet MS','Lucida Grande',sans-serif; font-size: .9rem; font-weight: 700; line-height: 1.2; }
         .reel-time { font-size: .75rem; color: rgba(255,255,255,0.75); }
-        .reel-card.is-active .reel-play { display: none; }
         @media (max-width: 820px) {
             .room-triptych { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
             .room-triptych-main { grid-column: 1 / -1; order: -1; }
@@ -492,16 +491,16 @@
                     </div>
                     <div class="room-triptych">
                         <div class="reel-card">
-                            <video class="reel-video" preload="none" playsinline poster="reel-ceo-firesides-poster.jpg"><source src="reel-ceo-firesides.mp4" type="video/mp4"></video>
-                            <button type="button" class="reel-play" aria-label="Play the CEO Firesides highlight reel with sound">
+                            <img class="reel-video" src="reel-ceo-firesides-poster.jpg" alt="" loading="lazy">
+                            <button type="button" class="reel-play" data-src="reel-ceo-firesides.mp4" data-poster="reel-ceo-firesides-poster.jpg" data-title="Inside the CEO Firesides" aria-haspopup="dialog" aria-label="Play the CEO Firesides highlight reel with sound">
                                 <span class="reel-play-icon"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="currentColor"/></svg></span>
                                 <span class="reel-meta"><span class="reel-title">CEO Firesides</span><span class="reel-time">0:52</span></span>
                             </button>
                         </div>
                         <div class="room-triptych-main"><div style="padding:56.25% 0 0 0;position:relative;border-radius:8px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.15);background:#022F4A url('hero-poster.jpg') center / cover;"><iframe src="https://player.vimeo.com/video/1252746125?autopause=0&amp;player_id=0&amp;app_id=58479" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="Champions Summit Highlight Video (Website)"></iframe></div></div>
                         <div class="reel-card">
-                            <video class="reel-video" preload="none" playsinline poster="reel-mentor-cafe-poster.jpg"><source src="reel-mentor-cafe.mp4" type="video/mp4"></video>
-                            <button type="button" class="reel-play" aria-label="Play the Mentor Café highlight reel with sound">
+                            <img class="reel-video" src="reel-mentor-cafe-poster.jpg" alt="" loading="lazy">
+                            <button type="button" class="reel-play" data-src="reel-mentor-cafe.mp4" data-poster="reel-mentor-cafe-poster.jpg" data-title="Inside the Mentor Café" aria-haspopup="dialog" aria-label="Play the Mentor Café highlight reel with sound">
                                 <span class="reel-play-icon"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5 L19 12 L8 19 Z" fill="currentColor"/></svg></span>
                                 <span class="reel-meta"><span class="reel-title">Mentor Café</span><span class="reel-time">0:38</span></span>
                             </button>
@@ -509,22 +508,22 @@
                     </div><script src="https://player.vimeo.com/api/player.js"></script>
                     <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; margin-top:1.5rem;">
                         <div style="border-radius:6px; overflow:hidden; aspect-ratio:4/3; cursor:zoom-in;" onclick="csLightbox(0)">
-                            <img src="photos/room-1.jpg" alt="A speaker addresses the room from the Champions Summit stage" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+                            <img src="photos/photo_strip.jpg" alt="A speaker addresses the room from the Champions Summit stage" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
                         </div>
                         <div style="border-radius:6px; overflow:hidden; aspect-ratio:4/3; cursor:zoom-in;" onclick="csLightbox(1)">
-                            <img src="photos/room-2.jpg" alt="A CEO Fireside conversation on the Champions Summit stage" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+                            <img src="photos/photo_strip_3.jpg" alt="A CEO Fireside conversation on the Champions Summit stage" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
                         </div>
                         <div style="border-radius:6px; overflow:hidden; aspect-ratio:4/3; cursor:zoom-in;" onclick="csLightbox(2)">
-                            <img src="photos/room-3.jpg" alt="Attendees networking at Champions Summit" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+                            <img src="photos/photo_strip_2.jpg" alt="Attendees networking at Champions Summit" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
                         </div>
                         <div style="border-radius:6px; overflow:hidden; aspect-ratio:4/3; cursor:zoom-in;" onclick="csLightbox(3)">
-                            <img src="photos/room-4.jpg" alt="The full room during a session at Champions Summit" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+                            <img src="photos/photo_strip_4.jpg" alt="The full room during a session at Champions Summit" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
                         </div>
                         <div style="border-radius:6px; overflow:hidden; aspect-ratio:4/3; cursor:zoom-in;" onclick="csLightbox(4)">
-                            <img src="photos/room-5.jpg" alt="Attendees connecting between sessions at Champions Summit" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+                            <img src="photos/photo_strip_5.jpg" alt="Attendees connecting between sessions at Champions Summit" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
                         </div>
                         <div style="border-radius:6px; overflow:hidden; aspect-ratio:4/3; cursor:zoom-in;" onclick="csLightbox(5)">
-                            <img src="photos/room-6.jpg" alt="A small-group Mentor Café conversation at Champions Summit" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+                            <img src="photos/photo_strip_6.jpg" alt="A small-group Mentor Café conversation at Champions Summit" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
                         </div>
                     </div>
 
@@ -542,12 +541,12 @@
                     <script>
                     (function() {
                         var images = [
-                            { src: 'photos/room-1.jpg', alt: 'A speaker addresses the room from the Champions Summit stage' },
-                            { src: 'photos/room-2.jpg', alt: 'A CEO Fireside conversation on the Champions Summit stage' },
-                            { src: 'photos/room-3.jpg', alt: 'Attendees networking at Champions Summit' },
-                            { src: 'photos/room-4.jpg', alt: 'The full room during a session at Champions Summit' },
-                            { src: 'photos/room-5.jpg', alt: 'Attendees connecting between sessions at Champions Summit' },
-                            { src: 'photos/room-6.jpg', alt: 'A small-group Mentor Café conversation at Champions Summit' }
+                            { src: 'photos/photo_strip.jpg', alt: 'A speaker addresses the room from the Champions Summit stage' },
+                            { src: 'photos/photo_strip_3.jpg', alt: 'A CEO Fireside conversation on the Champions Summit stage' },
+                            { src: 'photos/photo_strip_2.jpg', alt: 'Attendees networking at Champions Summit' },
+                            { src: 'photos/photo_strip_4.jpg', alt: 'The full room during a session at Champions Summit' },
+                            { src: 'photos/photo_strip_5.jpg', alt: 'Attendees connecting between sessions at Champions Summit' },
+                            { src: 'photos/photo_strip_6.jpg', alt: 'A small-group Mentor Café conversation at Champions Summit' }
                         ];
                         var current = 0;
 
@@ -770,7 +769,7 @@
                         <!-- Eileen Marikar — Panelist -->
                         <div style="background:#FFF; padding:2rem; border-left:4px solid #D8722C; border-radius:6px; box-shadow:0 2px 12px rgba(2,47,74,0.08);">
                             <div style="width:72px; height:72px; border-radius:50%; background:#E8EDF2; margin-bottom:1rem; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-                                <img src="photos/eileen-marikar.jpg" alt="Eileen Marikar" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Trebuchet MS,sans-serif; font-size:1.4rem; font-weight:700; color:#022F4A;\'>EM</span>';">
+                                <img src="photos/Eileen-Marikar.jpg" alt="Eileen Marikar" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Trebuchet MS,sans-serif; font-size:1.4rem; font-weight:700; color:#022F4A;\'>EM</span>';">
                             </div>
                             <span style="display:inline-block; background:rgba(2,47,74,0.08); color:#022F4A; font-family:'Trebuchet MS',sans-serif; font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.14em; padding:.3rem .7rem; border-radius:999px; margin-bottom:.65rem;">Panelist</span>
                             <h4 style="font-size:1.35rem; color:#022F4A; margin-bottom:.4rem;">Eileen Marikar</h4>
@@ -793,7 +792,7 @@
                     <!-- Geri Greenall — Host (condensed) -->
                     <div style="display:flex; align-items:center; gap:.85rem; max-width:520px; margin:1.5rem auto 0; padding:.75rem 1rem; background:rgba(2,47,74,0.03); border-radius:6px;">
                         <div style="flex-shrink:0; width:40px; height:40px; border-radius:50%; background:#E8EDF2; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-                            <img src="photos/geri-greenall.jpg" alt="Geri Greenall" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Trebuchet MS,sans-serif; font-size:.75rem; font-weight:700; color:#022F4A;\'>GG</span>';">
+                            <img src="photos/Geri-Greenall.jpg" alt="Geri Greenall" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Trebuchet MS,sans-serif; font-size:.75rem; font-weight:700; color:#022F4A;\'>GG</span>';">
                         </div>
                         <p style="margin:0; font-size:.85rem; color:#4D4F52; line-height:1.4;"><span style="font-family:'Trebuchet MS',sans-serif; font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:#D8722C;">Hosted by</span><br><strong style="color:#022F4A;">Geri Greenall</strong> — COO/CFO, <a href="https://cascadetrading.com/" target="_blank" rel="noopener" style="color:#4D4F52; text-decoration:underline;">Cascade Trading</a> <a href="https://ca.linkedin.com/in/ggreenall" target="_blank" rel="noopener" aria-label="LinkedIn profile" style="display:inline-block; color:#022F4A; line-height:0; vertical-align:middle;" onmouseover="this.style.color='#D8722C'" onmouseout="this.style.color='#022F4A'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.852 3.37-1.852 3.601 0 4.267 2.37 4.267 5.455v6.288zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a></p>
                     </div>
@@ -905,7 +904,7 @@
                         <!-- Geri Greenall -->
                         <div style="background:#FFF; padding:1.4rem 1.5rem; border-left:3px solid #D8722C; border-radius:4px; box-shadow:0 2px 8px rgba(2,47,74,0.05); display:flex; gap:1rem; align-items:flex-start;">
                             <div style="flex-shrink:0; width:52px; height:52px; border-radius:50%; background:#E8EDF2; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-                                <img src="photos/geri-greenall.jpg" alt="Geri Greenall" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Trebuchet MS,sans-serif; font-size:1rem; font-weight:700; color:#022F4A;\'>GG</span>';">
+                                <img src="photos/Geri-Greenall.jpg" alt="Geri Greenall" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Trebuchet MS,sans-serif; font-size:1rem; font-weight:700; color:#022F4A;\'>GG</span>';">
                             </div>
                             <div>
                                 <h4 style="font-size:1.05rem; color:#022F4A; margin-bottom:.25rem;">Geri Greenall</h4>
@@ -1423,21 +1422,6 @@ dropdownLinks.forEach(function (link) {
 </script>
 
 
-    <script>
-    (function () {
-        var cards = document.querySelectorAll('.reel-card');
-        function stop(card) { var v = card.querySelector('.reel-video'); v.pause(); v.controls = false; card.classList.remove('is-active'); }
-        cards.forEach(function (card) {
-            var v = card.querySelector('.reel-video');
-            card.querySelector('.reel-play').addEventListener('click', function () {
-                cards.forEach(function (c) { if (c !== card) stop(c); });
-                card.classList.add('is-active'); v.controls = true;
-                var pr = v.play(); if (pr && pr.catch) pr.catch(function () { stop(card); });
-            });
-            v.addEventListener('ended', function () { stop(card); v.load(); });
-        });
-    })();
-    </script>
     <!-- Highlight reel player -->
     <div class="reel-modal" id="reel-modal" role="dialog" aria-modal="true" aria-label="Highlight reel">
         <button type="button" class="reel-modal-close" aria-label="Close video">&#x2715;</button>
@@ -1452,7 +1436,6 @@ dropdownLinks.forEach(function (link) {
         var lastTrigger = null, heroWasPlaying = false;
         function open(btn) {
             lastTrigger = btn;
-            document.querySelectorAll('.reel-card .reel-video').forEach(function (v) { if (!v.paused) v.pause(); });
             video.poster = btn.dataset.poster;
             video.src = btn.dataset.src;
             modal.setAttribute('aria-label', btn.dataset.title);
@@ -1469,7 +1452,7 @@ dropdownLinks.forEach(function (link) {
             if (hero && heroWasPlaying) { hero.play(); heroWasPlaying = false; }
             if (lastTrigger) lastTrigger.focus();
         }
-        document.querySelectorAll('.reel-trigger').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+        document.querySelectorAll('.reel-trigger, .reel-play[data-src]').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
         closeBtn.addEventListener('click', close);
         modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
         video.addEventListener('ended', close);
