@@ -286,6 +286,21 @@
             .hero-video-toggle { right: 1rem; bottom: 1rem; }
         }
 
+        /* HERO TEXT GLOW: soft dark halo behind the copy so it lifts off any frame of the video */
+        .hero--video .hero-copy { position: relative; isolation: isolate; transition: opacity 1s ease; }
+        .hero--video .hero-copy::before { content: ''; position: absolute; z-index: -1; inset: -22% -28% -26% -22%; pointer-events: none;
+            background: radial-gradient(ellipse 60% 58% at 42% 52%, rgba(1,24,42,0.66) 0%, rgba(1,24,42,0.42) 42%, rgba(1,24,42,0.14) 66%, rgba(1,24,42,0) 80%); filter: blur(12px); }
+        .hero--video .hero-content h1 { text-shadow: 0 2px 4px rgba(0,0,0,0.35), 0 6px 34px rgba(0,0,0,0.5); }
+        .hero--video .hero-content p { color: rgba(255,255,255,0.96); text-shadow: 0 1px 3px rgba(0,0,0,0.55), 0 3px 20px rgba(0,0,0,0.5); }
+        .hero--video .hero-rule { box-shadow: 0 0 16px rgba(216,114,44,0.75), 0 0 4px rgba(216,114,44,0.9); }
+        .hero--video .hero-cta .btn-primary { box-shadow: 0 10px 30px rgba(0,0,0,0.35), 0 6px 26px rgba(216,114,44,0.45); }
+        .hero--video .hero-cta .btn-primary:hover { box-shadow: 0 12px 34px rgba(0,0,0,0.4), 0 8px 32px rgba(216,114,44,0.6); }
+        .hero-watch { text-shadow: 0 1px 3px rgba(0,0,0,0.6), 0 2px 16px rgba(0,0,0,0.5); }
+        .hero-watch-icon { background: rgba(1,24,42,0.45); border-color: rgba(255,255,255,0.85); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: 0 4px 18px rgba(0,0,0,0.35); }
+        @media (max-width: 768px) {
+            .hero--video .hero-copy::before { inset: -18% -12% -14% -12%; background: radial-gradient(ellipse 75% 60% at 45% 55%, rgba(1,24,42,0.55) 0%, rgba(1,24,42,0.3) 50%, rgba(1,24,42,0) 80%); }
+        }
+
         /* HERO INTRO: video alone, then tint + text fade in */
         .hero-intro .hero--video .hero-copy { opacity: 0; }
         .hero-intro .hero--video .hero-overlay--video { opacity: 0; }
